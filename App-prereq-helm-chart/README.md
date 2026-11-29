@@ -5,22 +5,6 @@
 ## Objective
 Deploying EFK, Prometheus and Grafana on Kubernetes Cluster using Helm Chart 
 
-### Maintainer
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ### Technology Stack
 * Kubernetes
 * Helm chart            
@@ -28,7 +12,6 @@ Deploying EFK, Prometheus and Grafana on Kubernetes Cluster using Helm Chart
 ### Prerequisites
 * Kubernetes Cluster
 * Helm
-
 
 ### Build Instructions
 

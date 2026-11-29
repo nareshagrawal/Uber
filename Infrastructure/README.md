@@ -5,22 +5,6 @@
 ## Objective
 Building Kubernetes Cluster infrastructure on the AWS and Azure 
 
-### Maintainer 
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ### Technology Stack
 * EKS
 * AKS
@@ -30,7 +14,6 @@ Building Kubernetes Cluster infrastructure on the AWS and Azure
 * AWS CLI
 * Azure CLI
 * Terraform
-
 
 ### Build Instructions
 - Run following commands in the root directory

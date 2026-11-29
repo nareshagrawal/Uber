@@ -276,7 +276,7 @@ const BookRide = () => {
                 {(showDirection || showMarker)
                     &&
                     <Maps
-                        googleMapURL="https://maps.googleapis.com/maps/api/js?key=AIzaSyB2HFlhQEag0ziQjl7LULqobeCEmInPAX0&v=3.exp&libraries=geometry,drawing,places,directions"
+                        googleMapURL={`https://maps.googleapis.com/maps/api/js?key=${process.env.REACT_APP_GOOGLE_MAPS_API_KEY}&v=3.exp&libraries=geometry,drawing,places,directions`}
                         loadingElement={<div style={{ height: `100%` }} />}
                         containerElement={<div style={{ height: `calc(100vh - 8.0rem)` }} />}
                         mapElement={<div style={{ height: `100%` }} />}

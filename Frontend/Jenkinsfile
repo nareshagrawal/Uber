@@ -47,7 +47,9 @@ pipeline {
                     sh "az aks show --resource-group ${resourceGroupName}  --name ${clusterName}  --query fqdn"
                     sh "az aks get-credentials --resource-group ${resourceGroupName}  --name ${clusterName} --overwrite-existing"
                     echo "${backendIp}"
-                    sh "helm upgrade frontend ./helm/ --set backend.url='http://${backendIp}:8080'"
+                    withCredentials([string(credentialsId: 'googleMapsApiKey', variable: 'GOOGLE_MAPS_API_KEY')]) {
+                        sh "helm upgrade frontend ./helm/ --set backend.url='http://${backendIp}:8080' --set-string googleMaps.apiKey=\"\$GOOGLE_MAPS_API_KEY\""
+                    }
                 }
             }
         }
