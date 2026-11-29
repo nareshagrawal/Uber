@@ -6,7 +6,14 @@
 Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD pipeline
 
 ### Architecture
-![](Arc.png)
+```mermaid
+flowchart LR
+    dev(["Developer"]) -->|push| gh["GitHub"]
+    gh --> jenkins["Jenkins server<br/>(this folder: Ansible)"]
+    jenkins -->|"build and push images"| hub[("Docker Hub")]
+    jenkins -->|"helm upgrade backend"| eks["AWS EKS"]
+    jenkins -->|"helm upgrade frontend"| aks["Azure AKS"]
+```
 
 ### Technology Stack
 * AWS

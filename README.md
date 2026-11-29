@@ -13,9 +13,38 @@ Users sign up and log in (JWT), search places with Google Places autocomplete, a
 | [`BackEnd`](BackEnd) | Java · Spring Boot · Spring Security with JWT · JPA/MySQL · REST APIs for users (`/v1/users`), routes (`/bus`), rides (`/rides`) and a Maps proxy (`/maps`) · Prometheus metrics · `/health` probes |
 | [`Frontend`](Frontend) | React · Google Maps with directions · booking, ride history and feedback views |
 
-![Architecture](Arc.png)
-
 ## Infrastructure and delivery
+
+```mermaid
+flowchart LR
+    dev(["Developer"]) -->|push| gh["GitHub"]
+    gh --> jenkins["Jenkins<br/>(provisioned with Ansible)"]
+    jenkins -->|"build and push images"| hub[("Docker Hub")]
+    jenkins -->|"helm upgrade backend"| be
+    jenkins -->|"helm upgrade frontend<br/>(with backend load balancer URL)"| fe
+
+    subgraph aws["AWS (Terraform)"]
+        subgraph eks["EKS cluster"]
+            be["Backend: Spring Boot API<br/>JWT auth, HPA, probes"]
+            obs["Prometheus + Grafana<br/>EFK logging"]
+        end
+        lb["Load balancer"] --> be
+        be --> rds[("RDS MySQL, encrypted")]
+        asg["Worker-node Auto Scaling group<br/>CloudWatch CPU alarms"] -.- eks
+    end
+
+    subgraph azure["Azure (Terraform)"]
+        subgraph aks["AKS cluster"]
+            fe["Frontend: React app<br/>HPA, probes"]
+        end
+    end
+
+    user(["User's browser"]) -->|"loads app"| fe
+    user -->|"REST API calls"| lb
+    be -->|"Places, Distance Matrix"| gmaps[["Google Maps Platform"]]
+    user -->|"map, directions"| gmaps
+    be -.->|"metrics, logs"| obs
+```
 
 | Area | Implementation |
 | --- | --- |
