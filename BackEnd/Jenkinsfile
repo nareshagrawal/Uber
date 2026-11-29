@@ -54,7 +54,14 @@ pipeline {
             steps{
                 script {
                     withKubeConfig([credentialsId: 'kubernetesCred']) {
-                        sh "helm upgrade backend ./helm/"
+                        withCredentials([
+                            usernamePassword(credentialsId: 'rdsCred', usernameVariable: 'DB_USER', passwordVariable: 'DB_PASS'),
+                            string(credentialsId: 'googleMapsApiKey', variable: 'GOOGLE_MAPS_API_KEY'),
+                            string(credentialsId: 'jwtSecret', variable: 'JWT_SECRET')
+                        ]) {
+                            // Single quotes: the shell expands the secrets, so they never appear in the Groovy-rendered command.
+                            sh 'helm upgrade backend ./helm/ --set-string rdscred.username="$DB_USER" --set-string rdscred.password="$DB_PASS" --set-string secrets.googleMapsApiKey="$GOOGLE_MAPS_API_KEY" --set-string secrets.jwtSecret="$JWT_SECRET"'
+                        }
                     }
                 }
             }

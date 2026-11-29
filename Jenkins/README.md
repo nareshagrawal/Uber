@@ -5,24 +5,15 @@
 ## Objective
 Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD pipeline
 
-### Maintainer
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ### Architecture
-![](Arc.png)
+```mermaid
+flowchart LR
+    dev(["Developer"]) -->|push| gh["GitHub"]
+    gh --> jenkins["Jenkins server<br/>(this folder: Ansible)"]
+    jenkins -->|"build and push images"| hub[("Docker Hub")]
+    jenkins -->|"helm upgrade backend"| eks["AWS EKS"]
+    jenkins -->|"helm upgrade frontend"| aks["Azure AKS"]
+```
 
 ### Technology Stack
 * AWS
@@ -31,7 +22,6 @@ Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD 
 ### Prerequisites
 * AWS CLI
 * Ansible
-
 
 ### Build Instructions
 - Run following commands in the root directory
@@ -57,7 +47,6 @@ Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD 
 * AZURE_CLIENT_ID
 * AZURE_CLIENT_SECRET
 * AZURE_TENANT_ID
-
 
 ### Set up credentials in Jenkins server
 * For Docker

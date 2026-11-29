@@ -26,9 +26,16 @@ configmap:
   RDS_CONNECTION_STRING: uber-db.cjq22x5salrq.us-east-1.rds.amazonaws.com
   RDS_DB_NAME: uber
 
+# Credentials are supplied at deploy time (Jenkins --set-string from its credential
+# store). Never commit real values here.
 rdscred:
-  username: root
-  password: password
+  username: ""
+  password: ""
+
+secrets:
+  name: backend-secrets
+  googleMapsApiKey: ""
+  jwtSecret: ""
 
 
 podAnnotations: 
